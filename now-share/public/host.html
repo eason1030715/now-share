@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>分享控制台</title>
+  <link rel="stylesheet" href="/now-ui.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>分享控制台</div>
+      <a class="ghost" href="/" target="_blank" rel="noopener">看公開頁 ↗</a>
+    </header>
+
+    <section class="card hero">
+      <button id="shareBtn" class="share-btn" type="button" aria-pressed="false" aria-label="開始分享" title="開始分享">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="glyph" aria-hidden="true"></span>
+      </button>
+      <h1 id="shareTitle">準備好就分享</h1>
+      <p class="muted" id="shareHint">按下後會開啟 Piik App，選擇要分享的畫面。</p>
+    </section>
+
+    <section class="card" data-mac-only>
+      <div class="field-label">房間碼</div>
+      <input id="hostRoom" class="input" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="在 Piik 按複製房間碼，或在這裡輸入 6 位數">
+      <p class="muted small">分享中，在 Piik 頁面複製房間碼和邀請連結，這裡會自動填好（每次分享只抓第一個連結）。</p>
+      <label class="switch-row"><span>房間碼要鑰匙才能看</span><input type="checkbox" id="requireKey"></label>
+      <label class="switch-row"><span>「看我在幹嘛」所有人都能按<small>按的人會直接拿到邀請連結，能進你的房間</small></span><input type="checkbox" id="watchPublic"></label>
+      <div class="field-label gap-top">鑰匙（給你想讓他看的人）</div>
+      <div class="addr"><span id="hostKeyCode">—</span><button class="ghost" type="button" data-copy="hostKeyCode">複製</button></div>
+      <button class="ghost" type="button" id="renewKey">換一把鑰匙</button>
+    </section>
+
+    <section class="card">
+      <div data-mac-only>
+      <label class="field-label" for="channelUrl">我的 Piik 固定網址</label>
+      <input id="channelUrl" class="input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://….piik.cc">
+      <p class="muted small">按下分享時自動填進下面兩欄。在 Piik 複製房間邀請連結會取代它。</p>
+      </div>
+      <label class="field-label gap-top" for="invite">Piik 邀請連結</label>
+      <input id="invite" class="input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="貼上 Piik 邀請連結（只給想看的朋友）">
+      <p class="muted small">邀請連結不會出現在公開頁。</p>
+      <label class="field-label gap-top" for="watchUrl">公開的「看我在幹嘛」跳轉網址</label>
+      <input id="watchUrl" class="input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Piik 的公開觀看網址（只放你願意公開的）">
+      <p class="muted small">朋友按「看我在幹嘛」會跳到這裡，公開頁不會顯示這個網址。只有在你分享中才會出現按鈕。</p>
+    </section>
+
+    <section class="card">
+      <label class="switch-row" data-mac-only><span>自動辨識<small id="detected">依照正在用的 App、網頁和遊戲</small></span><input type="checkbox" id="autoDetect"></label>
+      <div id="manual">
+      <div class="row">
+        <label class="field-label" for="status">現在在幹嘛</label>
+        <span class="count" id="count">0/140</span>
+      </div>
+      <textarea id="status" class="input area" maxlength="140" rows="2" placeholder="例如：在做一個分享工具"></textarea>
+      <div class="field-label" id="actLabel">類型</div>
+      <div class="chips" role="radiogroup" aria-labelledby="actLabel" id="activities"></div>
+      </div>
+      <p class="muted small" id="saveState">變更會自動儲存</p>
+    </section>
+
+    <section class="card">
+      <label class="field-label" for="nowLink">我現在在看的連結</label>
+      <div class="row-input">
+        <input id="nowLink" class="input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="從 B 站複製分享連結後貼上">
+        <button class="ghost" id="pasteLink" type="button">貼上</button>
+      </div>
+      <p class="muted small">按「貼上」會讀取剪貼簿。清空就不再公開。</p>
+    </section>
+
+    <section class="card" data-mac-only>
+      <div class="field-label">公開給朋友看的內容</div>
+      <p class="muted small">公開頁最上面會自動顯示：有遊戲時顯示「在玩 遊戲名」，否則顯示「正在用 App 名稱」。</p>
+      <label class="switch-row"><span>正在用的 App<small>例如：哔哩哔哩</small></span><input type="checkbox" data-sig="app"></label>
+      <label class="switch-row"><span>瀏覽器分頁<small>標題與網域（Chrome 在前景時）</small></span><input type="checkbox" data-sig="tab"></label>
+      <label class="switch-row"><span>完整網址<small>可能含私人的查詢參數</small></span><input type="checkbox" data-sig="tabUrl"></label>
+      <label class="switch-row"><span>Steam 遊戲</span><input type="checkbox" data-sig="game"></label>
+      <label class="switch-row"><span>我現在在看的連結</span><input type="checkbox" data-sig="link"></label>
+      <label class="switch-row"><span>最近玩的遊戲<small>名稱、時間和遊玩時數</small></span><input type="checkbox" data-sig="recentGames"></label>
+      <label class="switch-row"><span>Discord 狀態</span><input type="checkbox" data-sig="discord"></label>
+      <label class="switch-row"><span>這台 Mac 的系統狀態<small>來自 Stats：CPU、GPU、RAM、儲存、用電</small></span><input type="checkbox" data-sig="system"></label>
+      <label class="switch-row"><span>Steam 線上狀態</span><input type="checkbox" data-sig="steamProfile"></label>
+      <label class="switch-row"><span>手錶健康數據<small>任何人打開公開頁都看得到</small></span><input type="checkbox" data-sig="health"></label>
+      <p class="muted small">目前讀到：<span id="signalPreview">—</span></p>
+    </section>
+
+    <section class="card" data-mac-only>
+      <label class="field-label" for="discordId">Discord 使用者 ID</label>
+      <input id="discordId" class="input" type="text" inputmode="numeric" autocomplete="off" placeholder="17 到 20 位數字">
+      <p class="muted small" id="discordNote">要先加入 Lanyard 的 Discord 伺服器（discord.gg/lanyard）。填了之後，會向 api.lanyard.rest 查詢你的狀態。</p>
+      <label class="field-label gap-top" for="steamProfile">Steam 個人檔案</label>
+      <div class="row-input">
+        <input id="steamProfile" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="SteamID64 或個人檔案網址">
+        <button class="ghost" id="steamLocal" type="button">用這台 Mac 的</button>
+      </div>
+      <p class="muted small" id="steamNote">個人檔案和遊戲詳情要設為公開。虛擬機或別台電腦上玩的遊戲也抓得到。</p>
+    </section>
+
+    <section class="card" data-mac-only>
+      <div class="field-label">配對手機</div>
+      <button class="ghost" id="pairStart" type="button">顯示配對碼</button>
+      <div id="pairBox" hidden>
+        <p class="muted small">手機 App 輸入這個 IP 和六碼。手機要和 Mac 在同一個網路。</p>
+        <div class="addr"><span id="pairIp">—</span></div>
+        <div class="pair-code" id="pairCode">——————</div>
+        <p class="muted small">安全碼（要和手機上顯示的一樣）</p>
+        <div class="addr"><span id="safetyCode">—</span></div>
+        <p class="muted small" id="pairLeft"></p>
+      </div>
+      <div id="deviceList"></div>
+    </section>
+
+    <section class="card" data-mac-only>
+      <div class="field-label">手錶健康數據</div>
+      <p class="muted small" id="phoneHealthHint" hidden>健康資料由手機同步：按右上角「手機設定」，再按「授權並開始同步」。</p>
+      <p class="muted small" data-owner-only>其他裝置可用下面的網址和金鑰上傳（要開 Tailscale）。</p>
+      <div class="addr" data-owner-only><span id="healthUrl">—</span><button class="ghost" type="button" data-copy="healthUrl">複製</button></div>
+      <div class="field-label" data-owner-only>x-health-key</div>
+      <div class="addr" data-owner-only><span id="healthKey">—</span><button class="ghost" type="button" data-copy="healthKey">複製</button></div>
+      <p class="muted small" id="healthNow">還沒收到任何數值</p>
+      <div id="healthList"></div>
+      <button class="ghost" id="healthClear" type="button">清除收到的數值</button>
+    </section>
+
+    <section class="card" data-phone-only>
+      <div class="field-label">手機模式</div>
+      <p class="muted small">資料只存在這支手機。公開頁只能在本機預覽，要讓朋友從網路上看，請切換成連接 Mac。</p>
+    </section>
+
+    <section class="card" data-mac-only>
+      <div class="field-label">Tailscale 位址（手機用）</div>
+      <div class="addr"><span id="dnsName">—</span><button class="ghost" type="button" data-copy="dnsName">複製</button></div>
+      <div class="addr"><span id="ipAddr">—</span><button class="ghost" type="button" data-copy="ipAddr">複製</button></div>
+      <p class="muted small" id="tsNote">讀取 Tailscale 狀態中…</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/host.js" type="module"></script>
+</body>
+</html>

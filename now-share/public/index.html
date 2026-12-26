@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="現在在做什麼">
+  <title>我在幹嘛</title>
+  <link rel="stylesheet" href="/now-ui.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>我在幹嘛</div>
+      <div class="live" id="live" data-state="offline">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="liveText">連線中</span>
+      </div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <p class="eyebrow" id="activityLabel">工作中</p>
+      <h1 class="status" id="status">…</h1>
+      <p class="meta" id="meta">&nbsp;</p>
+
+      <div class="sharing-note" id="sharingNote" hidden>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>正在分享畫面，想一起看可以跟我要邀請。</span>
+      </div>
+    </section>
+
+    <section class="card room-card" id="roomCard" aria-label="房間碼" hidden>
+      <p class="feed-title">房間碼</p>
+      <div class="room-code" id="roomCode">--- ---</div>
+      <form class="key-form" id="keyForm" novalidate>
+        <input id="viewKey" class="input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="有鑰匙的話輸入這裡" aria-label="鑰匙">
+        <button class="ghost" type="submit">開啟</button>
+      </form>
+      <p class="muted small" id="keyNote"></p>
+      <a class="watch-cta" id="roomWatch" target="_blank" rel="noopener noreferrer" hidden><span class="watch-cta-inner">看我在幹嘛</span></a>
+    </section>
+
+    <a class="watch-cta" id="watchCta" href="/watch" hidden>
+      <span class="watch-cta-inner">看我在幹嘛</span>
+    </a>
+
+    <section class="card game-card" id="gameCard" aria-label="遊戲" hidden>
+      <p class="feed-title">遊戲</p>
+      <div class="playing" id="playing" hidden>
+        <img class="cover" id="playingCover" alt="" hidden>
+        <div><span class="play-tag">正在玩</span><p class="play-name" id="playingName"></p></div>
+      </div>
+      <ul class="feed" id="recentGames"></ul>
+    </section>
+
+    <section class="health" id="healthCard" aria-label="健康數據" hidden>
+      <div class="health-head"><h2>健康</h2><span id="healthAge"></span></div>
+      <div class="health-grid" id="healthGrid"></div>
+    </section>
+
+    <section class="card" id="onlineCard" aria-label="線上狀態" hidden>
+      <p class="feed-title">線上狀態</p>
+      <ul class="feed" id="onlineList"></ul>
+    </section>
+
+    <section class="card" id="systemCard" aria-label="這台 Mac" hidden>
+      <p class="feed-title">這台 Mac <span id="systemInfo"></span></p>
+      <div class="power">
+        <div><strong class="power-value" id="watts">—</strong><span class="tile-label">目前功率</span></div>
+        <div><strong class="power-value" id="wh">—</strong><span class="tile-label">累計用電</span></div>
+      </div>
+      <div class="meters" id="meters"></div>
+    </section>
+
+    <section class="card feed-card" aria-label="現在的動態">
+      <p class="feed-title">現在</p>
+      <ul class="feed" id="feed"></ul>
+      <p class="feed-empty" id="feedEmpty" hidden>目前沒有公開的動態</p>
+    </section>
+  </main>
+
+  <dialog class="detail" id="detail">
+    <button class="ghost detail-close" type="button" id="detailClose">關閉</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script src="/now-view.js" type="module"></script>
+</body>
+</html>

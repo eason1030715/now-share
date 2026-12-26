@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>分享控制台</title>
+  <link rel="stylesheet" href="/now-ui.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <main class="wrap">
+    <section class="card hero">
+      <img class="app-logo" src="/logo.png" alt="">
+      <h1>分享控制台</h1>
+      <p class="muted">連到你的 Mac</p>
+    </section>
+
+    <p class="card error-note" id="error" role="alert" hidden></p>
+
+    <section class="card" id="pairedCard" hidden>
+      <div class="field-label">這支手機已配對</div>
+      <p class="muted small" id="pairedAt"></p>
+      <button class="primary-btn" type="button" id="reconnectBtn">連接 Mac</button>
+    </section>
+
+    <form class="card" id="pairForm" novalidate>
+      <div class="setup-field">
+        <label class="field-label" for="ip">Mac 的 IP</label>
+        <input id="ip" class="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="例如 192.168.1.10">
+      </div>
+      <div class="setup-field">
+        <label class="field-label" for="code">6 位數配對碼</label>
+        <input id="code" class="input" type="text" inputmode="numeric" maxlength="7" autocomplete="off">
+        <p class="muted small">在 Mac 的分享控制台往下找「配對手機」，按「顯示配對碼」。</p>
+      </div>
+      <button class="primary-btn" type="submit">配對並連接</button>
+    </form>
+
+    <section class="card" id="healthCard" hidden>
+      <div class="field-label">手環健康資料同步</div>
+      <p class="muted small">讀取 Health Connect 裡的健康資料（不含體重相關、生理期和病歷），傳給你的 Mac。手環要配對國際版 Mi Fitness，並在「我的 → 第三方資料」開啟 Health Connect。</p>
+      <button class="primary-btn plain" type="button" id="healthBtn">授權並開始同步</button>
+      <p class="muted small" id="healthStatus"></p>
+      <p class="muted small" id="healthGranted"></p>
+      <button class="ghost" type="button" id="healthSettings">開啟授權設定</button>
+    </section>
+
+    <section class="card">
+      <div class="field-label">不需要 Mac</div>
+      <button class="primary-btn plain" type="button" id="phoneBtn">直接在這支手機使用</button>
+    </section>
+  </main>
+
+  <script src="/setup.js" type="module"></script>
+</body>
+</html>

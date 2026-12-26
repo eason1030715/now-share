@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>核對安全碼</title>
+  <link rel="stylesheet" href="/now-ui.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card hero">
+      <h1>核對安全碼</h1>
+      <p class="muted">要和 Mac「配對手機」下面顯示的一模一樣。</p>
+      <div class="safety-code" id="safety">—</div>
+    </section>
+    <section class="card">
+      <button class="primary-btn" type="button" id="same">一樣，完成配對</button>
+      <p></p>
+      <a class="primary-btn plain link-btn" href="nowshare://setup">不一樣，取消</a>
+    </section>
+  </main>
+  <script src="/confirm.js" type="module"></script>
+</body>
+</html>

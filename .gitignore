@@ -1,0 +1,14 @@
+.DS_Store
+data/
+build/
+dist/
+node_modules/
+*.keystore
+*.pem
+*.apk
+# copied from now-share/public by now-share-android/build.sh
+now-share-android/assets/host.html
+now-share-android/assets/host.js
+now-share-android/assets/now-ui.css
+now-share-android/assets/index.html
+now-share-android/assets/now-view.js
