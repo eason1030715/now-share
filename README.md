@@ -8,6 +8,8 @@ A self-hosted "what I'm doing right now" page: a zero-dependency Node server on 
 
 ▶ [看完整介紹影片（MP4，無聲、有字幕）](docs/intro.mp4)　影片裡的數值全部是示範資料。
 
+> **Piik 不是我的作品。** 螢幕分享用的 [Piik](https://github.com/TNTcraftHIM/Piik) 是 TNTcraft 和 Piik 貢獻者的專案（MIT 授權），本專案只是打開它，沒有包含它的 App。介面的配色和動態風格也沿用自 Piik，見 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
 ## 功能
 
 - **自動辨識現在在做什麼**：依前景 App、Google Chrome 分頁（無痕視窗除外；Safari 和其他瀏覽器讀不到分頁）、正在玩的遊戲和閒置時間。
@@ -125,4 +127,4 @@ cd ../now-share-android
 
 ## 商標
 
-Steam 和 Steam 圖示是 Valve Corporation 的商標。Piik、Discord、Tailscale、Stats、Mi Fitness 屬於各自的擁有者。本專案和它們沒有官方關係。
+Steam 和 Steam 圖示是 Valve Corporation 的商標。Piik 屬於 TNTcraft 和 Piik 貢獻者；Discord、Tailscale、Stats、Mi Fitness 屬於各自的擁有者。本專案和它們沒有官方關係。

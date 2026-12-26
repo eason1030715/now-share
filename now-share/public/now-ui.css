@@ -1,4 +1,5 @@
-/* Tokens follow Piik's shared palette (src/client/ui/palette.css): flat walls,
+/* Tokens follow Piik's shared palette (src/client/ui/palette.css), MIT,
+   (c) 2026 TNTcraft and Piik contributors, see THIRD-PARTY-NOTICES.md: flat walls,
    a warm paper surface, a soft 3D base shadow, and springy, short motion. */
 
 :root {
